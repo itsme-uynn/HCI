@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html nlang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Question</title>
+        <link rel="stylesheet" href="question.css">
+    </head>
+        
+    <body>
+         <header class="topbar">
+            <a class="logo" href="index.html">&#9711; Logo</a>
+            <input class="search" type="search" placeholder="Search keywords..." aria-label="Search keywords">
+            <nav class="icons">
+            <button title="Profile (WILL BE IMPLEMENTED)" aria-label="Profile">&#128100;</button>
+            <button title="Achievements (WILL BE IMPLEMENTED)" aria-label="Streaks">&#128293;</button>
+            <button title="Settings (WILL BE IMPLEMENTED)" aria-label="Settings">&#9881;&#65039;</button>
+            </nav>
+        </header>
+
+        <main class="layout">
+            <section>
+            <a class="back" href="index.html">&larr; Room name</a>
+            <div class="artwork">Artwork image</div>
+            </section>
+
+            <section>
+            <h1 id="question" class="box"></h1>
+            <div id="answers"></div>
+            <div class="pager">
+                <button id="prev">&larr; Previous</button>
+                <button id="next">Next &rarr;</button>
+            </div>
+            </section>
+        </main>
+
+        <script src="question.js"></script>
+    </body>
+</html>
