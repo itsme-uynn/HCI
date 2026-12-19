@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #222;
+  background: #f3efe6;
+  line-height: 1.5;
+}
+a { color: #2a4d8f; text-decoration: underline; }
+a:hover { color: #7a2a2a; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* Top bar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 10px 24px; border-bottom: 1px solid #222;
+}
+.logo { font-weight: bold; font-size: 1.2rem; text-decoration: none; }
+.search {
+  flex: 1; max-width: 480px; padding: 4px 8px;
+  background: #fff; border: 1px solid #222; border-radius: 0;
+}
+.icons { display: flex; gap: 6px; }
+.icons button {
+  width: 36px; height: 36px; background: #fff; border: 1px solid #222; border-radius: 0;
+}
+.icons button:hover { background: #e6e0d0; }
+
+/* Layout */
+.layout {
+  display: grid; grid-template-columns: 2fr 3fr; gap: 32px;
+  max-width: 1000px; margin: 28px auto; padding: 0 24px;
+}
+.back { display: inline-block; margin-bottom: 8px; }
+.artwork {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; background: #fff;
+  border: 1px solid #222; color: #777;
+}
+.artwork img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Question and answers */
+.box {
+  margin: 24px 0 16px; padding: 12px 14px; font-size: 1.2rem; font-weight: normal;
+  background: #fff; border: 1px solid #222;
+}
+.answer {
+  display: block; width: 100%; margin-bottom: 8px; padding: 8px 12px; text-align: left;
+  background: #fff; border: 1px solid #222; border-radius: 0;
+}
+.answer:hover:not(:disabled) { background: #e6e0d0; }
+.answer:disabled { cursor: default; }
+.answer:active:not(:disabled) { background: #222; color: #fff; }
+.answer.selected, .answer.selected:hover { background: #222; color: #fff; }
+.answer.correct, .answer.correct:hover { background: #dcebd5; opacity: 1; }
+.answer.wrong, .answer.wrong:hover { background: #efd8d4; opacity: 1; }
+#feedback { min-height: 1.5em; margin: 8px 0 0; font-style: italic; }
+
+/* Pager */
+.pager { display: flex; justify-content: space-between; margin-top: 20px; }
+.pager button {
+  min-width: 120px; padding: 6px 16px; background: #fff; border: 1px solid #222; border-radius: 0;
+}
+.pager button:hover:not(:disabled) { background: #e6e0d0; }
+.pager button:disabled { opacity: .4; cursor: default; }
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .search { min-width: 0; }
+}
