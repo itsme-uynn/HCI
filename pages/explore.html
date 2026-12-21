@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Museum – Explore</title>
+
+  <!-- home.css: colours, top bar, cards, buttons (same look as the homepage) -->
+  <link rel="stylesheet" href="../css/home.css">
+  <!--  -->
+  <link rel="stylesheet" href="../css/explore.css">
+</head>
+<body>
+
+  <!-- -->
+  <header class="topbar">
+    <a href="../index.html" class="logo">Logo</a>
+
+    <form class="search" action="explore.html">
+      <input type="search" name="q" placeholder="Search keyword..." aria-label="Search artworks">
+    </form>
+
+    <nav class="icons">
+      <a href="#" title="Profile">👤</a>
+      <span title="Daily streak: 3 days">🔥 3</span>
+      <a href="#" title="Settings">⚙️</a>
+    </nav>
+  </header>
+
+  <main class="explore">
+
+    <!-- search res -->
+    <section id="results-view" hidden>
+      <div class="page-head">
+        <a href="explore.html" class="back-link">← Back to Explore</a>
+        <h1 id="results-title">Results</h1>
+        <p id="results-count" class="subtitle"></p>
+      </div>
+      <div id="results-grid" class="art-grid"></div>
+    </section>
+
+    <!-- Normal Explore page-->
+    <div id="explore-view">
+      <div class="page-head">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1>Explore</h1>
+        <p class="subtitle">Famous works and new finds from the Art Institute of Chicago. Click an artwork to see more.</p>
+      </div>
+
+      <section class="art-section">
+        <h2>Most Popular</h2>
+        <div id="popular-grid" class="art-grid"></div>
+      </section>
+
+      <section class="art-section">
+        <h2>Suggested For You</h2>
+        <p class="subtitle">Because you are exploring the Animals room</p>
+        <div id="suggested-grid" class="art-grid"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Pop up for chosen fotos in explore -->
+  <dialog id="art-dialog" class="art-dialog">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Close">✕</button>
+    <img id="dialog-img" src="" alt="">
+    <div class="dialog-info">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-artist" class="dialog-artist"></p>
+      <p id="dialog-text" class="dialog-text"></p>
+    </div>
+  </dialog>
+
+  <script src="../js/explore.js"></script>
+</body>
+</html>

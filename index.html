@@ -1,14 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Museum – Home</title>
+
+  <link rel="stylesheet" href="css/home.css">
 </head>
-
 <body>
-    <h1>Hello</h1>
-</body>
 
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="index.html" class="logo">Logo</a>
+
+    <form class="search" action="pages/explore.html">
+      <input type="search" name="q" placeholder="Search keyword..." aria-label="Search artworks">
+    </form>
+
+    <nav class="icons">
+      <a href="#" title="Profile">👤</a>
+      <span title="Daily streak: 3 days">🔥 3</span>
+      <a href="#" title="Settings">⚙️</a>
+    </nav>
+  </header>
+
+  <main class="home">
+
+    <!--Intro-->
+    <section class="intro-row">
+      <div class="intro">
+        <h1>Digital Museum</h1>
+        <p>Walk through themed rooms, solve art challenges and build your own personal exhibition.</p>
+      </div>
+
+      <div class="card challenge">
+        <span class="tag">🎯 Daily challenge</span>
+        <h2>Challenge your knowledge in art</h2>
+        <p>Look at one artwork and answer a few quick questions about it.</p>
+        <a href="pages/question.html" class="btn btn-big btn-light">Start challenge</a>
+      </div>
+    </section>
+
+    <!--  Road map: rooms -->
+    <section class="roadmap">
+      <h2>Road map</h2>
+
+      <div class="rooms">
+        <a href="pages/roadmap.html?room=animals" class="card room current" data-room="animals">
+          <span class="room-icon">🐾</span>
+          <span class="room-name">Animals</span>
+          <span class="room-cta">Continue →</span>
+        </a>
+
+        <div class="card room locked" data-room="portraits">
+          <span class="room-icon">🔒</span>
+          <span class="room-name">Portraits</span>
+          <span class="room-hint">Finish Animals to unlock</span>
+        </div>
+
+        <div class="card room locked" data-room="abstract">
+          <span class="room-icon">🔒</span>
+          <span class="room-name">Abstract</span>
+          <span class="room-hint">Finish Portraits to unlock</span>
+        </div>
+
+        <div class="card room locked" data-room="modern">
+          <span class="room-icon">🔒</span>
+          <span class="room-name">Modern</span>
+          <span class="room-hint">Finish Abstract to unlock</span>
+        </div>
+
+        <div class="card room locked" data-room="mythology">
+          <span class="room-icon">🔒</span>
+          <span class="room-name">Mythology</span>
+          <span class="room-hint">Finish Modern to unlock</span>
+        </div>
+      </div>
+    </section>
+
+    <!--  Badges + progress  -->
+    <section class="progress-row">
+      <div class="card badges">
+        <h2>Badges</h2>
+        <ul class="badge-list">
+          <li class="badge earned" title="Earned: first challenge solved">
+            <span class="badge-icon">⭐</span>
+            <span class="badge-label">First solve</span>
+          </li>
+          <li class="badge" title="Locked: keep a 3-day streak">
+            <span class="badge-icon">🔥</span>
+            <span class="badge-label">3-day streak</span>
+          </li>
+          <li class="badge" title="Locked: save 5 favourites">
+            <span class="badge-icon">❤️</span>
+            <span class="badge-label">Collector</span>
+          </li>
+          <li class="badge" title="Locked: unlock all rooms">
+            <span class="badge-icon">🏛️</span>
+            <span class="badge-label">Explorer</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card progress">
+        <h2>Progress</h2>
+        <p class="progress-big"><strong>1</strong> of 5 rooms unlocked</p>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+          <div class="progress-fill" style="width: 20%;"></div>
+        </div>
+        <span class="progress-text">Next: finish Animals to unlock Portraits</span>
+      </div>
+    </section>
+
+    <!-- Main buttons -->
+    <section class="actions">
+      <a href="pages/explore.html" class="btn btn-huge">🧭 Explore</a>
+      <a href="pages/collection.html" class="btn btn-huge btn-secondary">🖼️ My Collection</a>
+    </section>
+
+  </main>
+
+</body>
 </html>
