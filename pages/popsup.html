@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    function fileMissing(src) {
+      window.addEventListener("DOMContentLoaded", function () {
+        document.body.insertAdjacentHTML("afterbegin",
+          '<p style="margin:0;padding:12px 16px;background:#fde8e8;color:#900;font:16px system-ui">' +
+          "Cannot load <b>" + src + "</b>. Check that this file exists in the right folder with exactly this name.</p>");
+      });
+    }
+  </script>
+  <title>My Exhibition – Popsup</title>
+  <link rel="stylesheet" href="../css/popsup.css" onerror="fileMissing(this.getAttribute('href'))">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <span class="logo">Logo</span>
+
+    <form class="search" role="search" onsubmit="return false;">
+      <input type="search" placeholder="Search keyword..." aria-label="Search">
+    </form>
+
+    <nav class="icons" aria-label="Account">
+      <a href="#" title="Login" aria-label="Login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.5c1.2-2.4 3.3-3.5 5.8-3.5s4.6 1.1 5.8 3.5"/></svg></a>
+      <a href="#" title="Streak" aria-label="Streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="streak-count">3</span></a>
+      <a href="#" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="popsup">
+    <div class="layout">
+
+      <!-- Left -->
+      <div class="art-side">
+        <div class="art" id="art" role="img"></div>
+        <div class="actions">
+          <button id="like-btn" type="button" aria-pressed="false" aria-label="Like" title="Like">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button id="share-btn" type="button" aria-label="Share" title="Share">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+          <span id="status" role="status"></span>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="info">
+        <h1 id="title"></h1>
+        <p class="meta">Artist: <span id="artist"></span></p>
+        <p class="meta">Year: <span id="year"></span></p>
+        <p class="meta">Description:</p>
+        <p class="description" id="description"></p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/artworks.js" onerror="fileMissing(this.getAttribute('src'))"></script>
+  <script src="../js/popsup.js" onerror="fileMissing(this.getAttribute('src'))"></script>
+</body>
+</html>
