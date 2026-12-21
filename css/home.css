@@ -1,63 +1,37 @@
-
-
-/* ----- Colours and sizes  ----- */
+/* Homepage – explore.html also uses the colours, top bar, cards and buttons from here */
 :root {
-  --bg: #f6f3ee;          /* page background */
-  --card: #ffffff;        
-  --text: #222222;        
-  --muted: #777777;     
-  --border: #e4ded4;     
-  --accent: #c8553d;     
-  --accent-dark: #a8432e; 
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #777777;
+  --border: #e4ded4;
+  --accent: #c8553d;
+  --accent-dark: #a8432e;
   --accent-light: #fff4e5;
-  --radius: 16px;         /* rounded corners */
-  --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);       
-  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.12); 
+  --radius: 16px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-/* top bar */
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;              
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;         
+  flex-direction: column;
   font-family: system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
 }
 
-h1,
-h2 {
-  margin: 0 0 12px;
-}
+h1, h2 { margin: 0 0 12px; }
+h1 { font-size: 2.8rem; }
+h2 { font-size: 1.4rem; }
 
-h1 {
-  font-size: 2.8rem;
-}
-
-h2 {
-  font-size: 1.4rem;
-}
-
-/* Main area  */
-main {
-  flex: 1;
-  width: 100%;
-  padding: 32px 48px;
-}
-
-/* Homepage only*/
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: 32px;
-}
+main { flex: 1; width: 100%; padding: 32px 48px; }
+.home { display: flex; flex-direction: column; justify-content: space-evenly; gap: 32px; }
 
 /* Top bar */
 .topbar {
@@ -68,20 +42,8 @@ main {
   background: var(--card);
   border-bottom: 1px solid var(--border);
 }
-
-.logo {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.search {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
+.logo { font-size: 1.2rem; font-weight: bold; color: var(--text); text-decoration: none; }
+.search { flex: 1; display: flex; justify-content: center; }
 .search input {
   width: 100%;
   max-width: 600px;
@@ -90,33 +52,18 @@ main {
   border-radius: 999px;
   font-size: 1rem;
 }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 85, 61, 0.2); }
+.icons { display: flex; gap: 16px; font-size: 1.4rem; }
+.icons a { text-decoration: none; }
 
-.search input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(200, 85, 61, 0.2);
-}
-
-.icons {
-  display: flex;
-  gap: 16px;
-  font-size: 1.4rem;
-}
-
-.icons a {
-  text-decoration: none;
-}
-
-/* ----- Card: white box ----- */
+/* Card and buttons */
 .card {
+  padding: 24px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
   box-shadow: var(--shadow);
 }
-
-/*  Buttons */
 .btn {
   display: inline-block;
   padding: 10px 24px;
@@ -127,59 +74,20 @@ main {
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;            /* keep button text on one line */
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); }
+.btn-secondary { background: white; color: var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: white; }
+.btn-big { padding: 14px 40px; font-size: 1.2rem; }
+.btn-huge { padding: 18px 64px; font-size: 1.35rem; box-shadow: var(--shadow); }
+.btn-light { background: white; color: var(--accent); border-color: white; }
+.btn-light:hover { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent-light); }
 
-.btn:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-  transform: translateY(-2px);    /* moves up a little */
-}
-
-.btn-secondary {
-  background: white;
-  color: var(--accent);
-}
-
-.btn-secondary:hover {
-  background: var(--accent);
-  color: white;
-}
-
-.btn-big {
-  padding: 14px 40px;
-  font-size: 1.2rem;
-}
-
-.btn-huge {
-  padding: 18px 64px;
-  font-size: 1.35rem;
-  box-shadow: var(--shadow);
-}
-
-/* White button on a coloured background */
-.btn-light {
-  background: white;
-  color: var(--accent);
-  border-color: white;
-}
-
-.btn-light:hover {
-  background: var(--accent-light);
-  color: var(--accent-dark);
-  border-color: var(--accent-light);
-}
-
-/*  Intro + challenge*/
-.intro-row {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 32px;
-}
-
-/* Intro box  */
+/* Intro (painting as background) + daily challenge */
+.intro-row { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; }
 .intro {
   min-height: 300px;
   padding: 40px;
@@ -189,20 +97,12 @@ main {
   border-radius: var(--radius);
   color: white;
   background:
-    linear-gradient(90deg, rgba(25, 18, 12, 0.88) 0%, rgba(25, 18, 12, 0.55) 55%, rgba(25, 18, 12, 0.2) 100%),
+    linear-gradient(90deg, rgba(25, 18, 12, 0.88), rgba(25, 18, 12, 0.55) 55%, rgba(25, 18, 12, 0.2)),
     url("https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg") center / cover,
     #3a2f28;
   box-shadow: var(--shadow);
 }
-
-.intro p {
-  max-width: 520px;
-  margin: 0;
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-/* Daily challenge: coloured card */
+.intro p { max-width: 520px; margin: 0; font-size: 1.25rem; color: rgba(255, 255, 255, 0.88); }
 .challenge {
   display: flex;
   flex-direction: column;
@@ -212,21 +112,10 @@ main {
   padding: 36px;
   border: none;
   color: white;
-  background: linear-gradient(135deg, var(--accent) 0%, #e08a5f 100%);
+  background: linear-gradient(135deg, var(--accent), #e08a5f);
 }
-
-.challenge h2 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.challenge p {
-  margin: 0 0 12px;
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.92);
-}
-
+.challenge h2 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+.challenge p { margin: 0 0 12px; font-size: 1.1rem; color: rgba(255, 255, 255, 0.92); }
 .tag {
   padding: 4px 12px;
   border-radius: 999px;
@@ -237,13 +126,8 @@ main {
   text-transform: uppercase;
 }
 
-/*  Road map */
-.rooms {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-}
-
+/* Road map */
+.rooms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .room {
   min-height: 200px;
   display: flex;
@@ -256,75 +140,19 @@ main {
   text-decoration: none;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
+.room:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.room.current { border: 2px solid var(--accent); background: var(--accent-light); }
+.room-icon { font-size: 3rem; }
+.room-name { font-size: 1.15rem; font-weight: bold; }
+.room-hint { font-size: 0.85rem; color: var(--muted); }
+.room-cta { font-weight: 600; color: var(--accent); }
+.locked { background: #eeebe6; box-shadow: none; opacity: 0.75; cursor: not-allowed; }
+.locked:hover { border-color: var(--border); transform: none; box-shadow: none; }
 
-.room:hover {
-  border-color: var(--accent);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-/* The room the user can play now */
-.room.current {
-  border: 2px solid var(--accent);
-  background: var(--accent-light);
-}
-
-.room-icon {
-  font-size: 3rem;
-}
-
-.room-name {
-  font-size: 1.15rem;
-  font-weight: bold;
-}
-
-.room-hint {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.room-cta {
-  font-weight: 600;
-  color: var(--accent);
-}
-
-/* Locked rooms: grey, and no hover effect */
-.locked {
-  background: #eeebe6;
-  box-shadow: none;
-  opacity: 0.75;
-  cursor: not-allowed;
-}
-
-.locked:hover {
-  border-color: var(--border);
-  transform: none;
-  box-shadow: none;
-}
-
-/* ----- Badges + progress: two cards side by side ----- */
-.progress-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-}
-
-.badge-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
+/* Badges + progress */
+.progress-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.badge-list { display: flex; flex-wrap: wrap; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.badge { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .badge-icon {
   width: 84px;
   height: 84px;
@@ -334,123 +162,17 @@ main {
   border: 2px dashed #cccccc;
   border-radius: 50%;
   font-size: 2.2rem;
-  filter: grayscale(1);           /* locked badges are grey */
+  filter: grayscale(1);
   opacity: 0.45;
 }
+.badge-label { font-size: 0.9rem; color: var(--muted); }
+.badge.earned .badge-icon { border: 3px solid var(--accent); background: var(--accent-light); filter: none; opacity: 1; }
+.badge.earned .badge-label { color: var(--text); font-weight: 600; }
+.progress-big { margin: 0 0 12px; font-size: 1.1rem; }
+.progress-big strong { font-size: 2.4rem; color: var(--accent); }
+.progress-bar { height: 24px; background: #ece7df; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #e08a5f); border-radius: 999px; }
+.progress-text { display: block; margin-top: 10px; color: var(--muted); }
 
-.badge-label {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.badge.earned .badge-icon {
-  border: 3px solid var(--accent);
-  background: var(--accent-light);
-  filter: none;
-  opacity: 1;
-}
-
-.badge.earned .badge-label {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.progress-big {
-  margin: 0 0 12px;
-  font-size: 1.1rem;
-}
-
-.progress-big strong {
-  font-size: 2.4rem;
-  color: var(--accent);
-}
-
-.progress-bar {
-  height: 24px;
-  background: #ece7df;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), #e08a5f);
-  border-radius: 999px;
-}
-
-.progress-text {
-  display: block;
-  margin-top: 10px;
-  color: var(--muted);
-}
-
-/* ----- Explore / My Collection buttons ----- */
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-
-/* ----- Small screens (phones) ----- */
-@media (max-width: 800px) {
-  .topbar {
-    flex-wrap: wrap;
-    padding: 12px 16px;
-  }
-
-  main {
-    padding: 24px 16px;
-  }
-
-  .home {
-    justify-content: flex-start;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  .intro {
-    min-height: 220px;
-    padding: 24px;
-  }
-
-  .intro-row,
-  .progress-row {
-    grid-template-columns: 1fr;
-  }
-
-  .rooms {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .room {
-    min-height: 150px;
-  }
-
-  .badge-list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-
-  .badge-icon {
-    width: 56px;
-    height: 56px;
-    font-size: 1.5rem;
-  }
-
-  .badge-label {
-    font-size: 0.75rem;
-    text-align: center;
-  }
-
-  .actions {
-    flex-wrap: wrap;
-  }
-
-  .btn-huge {
-    padding: 14px 28px;
-    font-size: 1.1rem;
-  }
-}
+/* Explore / My Collection buttons */
+.actions { display: flex; justify-content: center; gap: 24px; }
