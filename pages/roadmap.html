@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Museum – Road map</title>
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/roadmap.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="../index.html" class="logo">Logo</a>
+    <form class="search" action="explore.html">
+      <input type="search" name="q" placeholder="Search keyword..." aria-label="Search artworks">
+    </form>
+    <nav class="icons">
+      <a href="#" title="Profile">👤</a>
+      <span title="Daily streak: 3 days">🔥 3</span>
+      <a href="#" title="Settings">⚙️</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="map-head">
+      <h1>Road map</h1>
+      <p class="card count" title="Rooms unlocked">1 / 5</p>
+    </div>
+
+    <div class="map-scroll">
+      <div class="map">
+        <svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M165 100 Q190 100 190 130 V350 Q190 380 215 380
+                   M345 380 Q370 380 370 350 V130 Q370 100 395 100
+                   M525 100 Q550 100 550 130 V350 Q550 380 575 380
+                   M705 380 Q730 380 730 350 V130 Q730 100 755 100
+                   M885 100 Q910 100 910 130 V350 Q910 380 940 380 H1000"/>
+        </svg>
+      <a class="stop open" style="left:10%;top:20%" data-room="animals" href="question.html?room=animals"><b>1</b><span>Animals</span></a>
+      <div class="stop closed" style="left:28%;top:76%" data-room="portraits"><b>2</b><span>🔒 Portraits</span></div>
+      <div class="stop closed" style="left:46%;top:20%" data-room="abstract"><b>3</b><span>🔒 Abstract</span></div>
+      <div class="stop closed" style="left:64%;top:76%" data-room="modern"><b>4</b><span>🔒 Modern</span></div>
+      <div class="stop closed" style="left:82%;top:20%" data-room="mythology"><b>5</b><span>🔒 Mythology</span></div>
+        <span class="more" title="More rooms are locked">🔒</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/roadmap.js"></script>
+</body>
+</html>
